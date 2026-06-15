@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Store | Music Instruments</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:'Poppins',sans-serif;
+            background: linear-gradient(135deg, #111111, #1a1818, #080808);
+            background-attachment: fixed;
+            color:#f5f1f1;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header { display:flex; justify-content:space-between; align-items:center; padding: 20px 8%; }
+        .logo { font-size:28px; font-weight:600; color:#e61919; cursor: pointer; }
+        .logo span { color:#38bdf8; }
+        .nav-links { display:flex; gap:25px; list-style:none; }
+        .nav-links a { text-decoration:none; color:rgba(246, 244, 244, 0.966); transition:0.3s; cursor: pointer; }
+        .nav-links a:hover { color:#38bdf8; }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 60px 8%; text-align:center; min-height: 80vh; }
+        .btn {
+            display:inline-block; margin-top:20px; padding:12px 25px;
+            background:#fcfcfc; color:rgb(9, 8, 8); border:none; border-radius:5px;
+            cursor:pointer; text-decoration:none; transition:0.3s; font-weight: 600;
+        }
+        .btn:hover { background:#dc2626; transform: translateY(-2px); }
+        .btn:disabled { background: #555; cursor: not-allowed; }
+
+        /* Product Cards */
+        .products-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:30px; margin-top:40px; }
+        .card {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+            padding:20px; border-radius:15px; border: 1px solid rgba(244, 240, 240, 0.885);
+        }
+        .card img { width:100%; height:200px; object-fit:cover; border-radius:10px; }
+        .price { color: #ff4d4d; font-weight: 600; font-size: 1.2rem; margin: 10px 0; }
+
+        /* ===== CART PAGE ===== */
+        .cart-container { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; text-align: left; margin-top: 30px; }
+        .cart-items-list, .cart-summary {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px);
+            padding: 25px; border-radius: 15px; border: 1px solid rgba(244, 242, 242, 0.927);
+        }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .summary-total { font-size: 22px; font-weight: bold; border-top: 2px solid #f3eeee; margin-top: 15px; padding-top: 15px; color: #38bdf8; }
+
+        /* Payment Radio Buttons */
+        .payment-options { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .payment-options label { 
+            background: rgba(255,255,255,0.1); padding: 12px; border-radius: 8px; 
+            cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px;
+        }
+        .payment-options label:hover { background: rgb(221, 67, 67); }
+        
+        footer { text-align:center; padding:40px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo" id="logoBtn">Elite<span>Store</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a id="homeBtn">Home</a></li>
+                <li><a id="shopBtn">Shop</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a id="contactBtn">Contact</a></li>
+                <li><a id="cartNavBtn"><i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+     <!-- HOME PAGE -->
+
+    <section class="hero" id="homePage">
+        <div>
+            <h1>Discover Premium Lifestyle Products</h1>
+            <p>Upgrade your style with our latest collection</p>
+            <button class="btn" id="shopNow">Shop Now</button>
+        </div>
+    </section>
+
+   <!-- SHOP PAGE -->
+
+<section id="shopPage" style="display:none;">
+    <h2>Our Products</h2>
+    <div class="products-grid">
+        <!-- Strings -->
+        <div class="card">
+            <img src="image/acoustic guitar.jpg.jpeg" alt="Acoustic Guitar">
+            <h3>Acoustic Guitar</h3>
+            <p class="price">₹4,999</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Acoustic%20Guitar&price=4999">Buy Now</a>
+        </div>
+
+        <div class="card">
+            <img src="image/bass guitar.jpg.jpeg" alt="Bass Guitar">
+            <h3>Bass Guitar</h3>
+            <p class="price">₹12,499</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Bass%20Guitar&price=12499">Buy Now</a>
+        </div>
+
+        <div class="card">
+            <img src="image/veena.jpg" alt="Veena">
+            <h3>Saraswati Veena</h3>
+            <p class="price">₹15,999</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Saraswati%20Veena&price=15999">Buy Now</a>
+        </div>
+
+        <div class="card">
+            <img src="image/classical violin.png" alt="Violin">
+            <h3>Classical Violin</h3>
+            <p class="price">₹3,499</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Classical%20Violin&price=3499">Buy Now</a>
+        </div>
+
+
+        <!-- Keyboards -->
+        <div class="card">
+            <img src="image/keyboard.jpg" alt="Keyboard">
+            <h3>Electronic Keyboard</h3>
+            <p class="price">₹8,999</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Electronic%20Keyboard&price=8999">Buy Now</a>
+        </div>
+
+
+        <div class="card">
+            <img src="image/digital piano.jpg.jpeg" alt="Digital Piano">
+            <h3>Digital Piano</h3>
+            <p class="price">₹24,999</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Digital%20Piano&price=24999">Buy Now</a>
+        </div>
+
+
+        <!-- Percussion -->
+        <div class="card">
+            <img src="image/drum set.jpg" alt="Drum Set">
+            <h3>Pro Drum Set</h3>
+            <p class="price">₹35,000</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Pro%20Drum%20Set&price=35000">Buy Now</a>
+        </div>
+
+        <div class="card">
+            <img src="image/cajon.jpg.jpeg" alt="Cajon">
+            <h3>Wooden Cajon</h3>
+            <p class="price">₹2,999</p>
+            <button class="btn add-cart">Add To Cart</button>
+            <a class="btn" href="orders.html?product=Wooden%20Cajon&price=2999">Buy Now</a>
+        </div>
+    </div>
+
+</section>
+
+
+
+    <!-- CART PAGE -->
+    <section id="cartPage" style="display:none;">
+        <h2>Your Shopping Cart</h2>
+        <div class="cart-container">
+            <div class="cart-items-list" id="cartItemsList"></div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <p style="margin-top:10px;">Subtotal: <span id="subtotalVal">₹0</span></p>
+                <p>Shipping: ₹50</p>
+                <div class="summary-total">Total: <span id="totalVal">₹0</span></div>
+
+                <!-- Hidden Payment Methods -->
+                <div id="paymentSection" style="display:none;">
+                    <h4 style="margin-top:20px; color:#38bdf8;">Payment Method</h4>
+                    
+<div style="display:flex; flex-direction:column; gap:12px; text-align:left;">
+                        <label style="cursor:pointer;"><input type="radio" name="payMethod" value="UPI"> <i class="fas fa-mobile-alt"></i> UPI (GPay / PhonePe)</label>
+                        <label style="cursor:pointer;"><input type="radio" name="payMethod" value="Card"> <i class="fas fa-credit-card"></i> Credit / Debit Card</label>
+                        <label style="cursor:pointer;"><input type="radio" name="payMethod" value="COD"> <i class="fas fa-truck"></i> Cash on Delivery</label>
+                    </div>
+                    <button class="btn" id="confirmOrder" style="width:100%; background:#22c55e;">Confirm Order</button>
+                </div>
+
+                <button class="btn" id="proceedBtn" style="width:100%;">Proceed to Checkout</button>
+                <button class="btn" id="backToShop" style="width:100%; background:transparent; border:1px solid #38bdf8; color:#38bdf8;">Back to Shop</button>
+            </div>
+        </div>
+    </section>
+
+ <!-- CONTACT PAGE -->
+    <section id="contactPage" style="display:none;">
+        <h2>Contact / Order</h2>
+        <form class="contact-form" style="max-width: 500px; margin: 40px auto; display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" placeholder="Full Name" required style="padding:15px; border-radius:8px; border:none; background: rgba(255,255,255,0.9);">
+            <input type="email" placeholder="Email Address" required style="padding:15px; border-radius:8px; border:none; background: rgba(255,255,255,0.9);">
+            <textarea rows="5" placeholder="Your Message" style="padding:15px; border-radius:8px; border:none; background: rgba(255,255,255,0.9);"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+
+    <script>
+        $(document).ready(function(){
+            let cart = [];
+
+            function hideAll() {
+                $("#homePage, #shopPage, #contactPage, #cartPage").hide();
+            }
+
+            // Navigation
+            $("#homeBtn, #logoBtn").click(function(){ hideAll(); $("#homePage").show(); });
+            $("#shopBtn, #shopNow, #backToShop").click(function(){ hideAll(); $("#shopPage").show(); });
+            $("#contactBtn").click(function(){ hideAll(); $("#contactPage").show(); });
+            
+            $("#cartNavBtn").click(function(){ 
+                hideAll(); 
+                $("#cartPage").show(); 
+                $("#paymentSection").hide();
+                $("#proceedBtn").show();
+                updateCartUI(); 
+            });
+
+            // Add Cart
+            $(".add-cart").click(function(){
+                let card = $(this).closest(".card");
+                let title = card.find("h3").text();
+                let price = parseInt(card.find(".price").text().replace("₹",""));
+                cart.push({title, price});
+                $("#cartCount").text(cart.length);
+                alert(title + " added!");
+            });
+
+            // Update UI
+            function updateCartUI() {
+                let list = $("#cartItemsList").empty();
+                let subtotal = 0;
+                if(cart.length === 0) {
+                    list.append("<h3>Cart is empty</h3>");
+                    $("#proceedBtn").prop('disabled', true);
+                } else {
+                    cart.forEach((item, i) => {
+                        subtotal += item.price;
+                        list.append(`<div class="cart-item"><span>${item.title}</span> <b>₹${item.price}</b></div>`);
+                    });
+                    $("#proceedBtn").prop('disabled', false);
+                }
+                $("#subtotalVal").text("₹" + subtotal);
+                $("#totalVal").text("₹" + (subtotal > 0 ? subtotal + 50 : 0));
+            }
+
+            // Proceed Logic
+            $("#proceedBtn").click(function(){
+                $(this).hide();
+                $("#paymentSection").fadeIn();
+            });
+
+            $("#confirmOrder").click(function(){
+                let method = $("input[name='payMethod']:checked").val();
+                if(!method) return alert("Order placed successfully");
+                alert("Order Placed Successfully via " + method);
+                cart = [];
+                $("#cartCount").text("0");
+                hideAll(); $("#homePage").show();
+            });
+        });
+    </script>
+</body>
+</html>
